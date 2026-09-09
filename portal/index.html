@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Amir Farhadi -->
+<html lang="en" data-theme="excel">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Maritime HSE Intelligence | Field Supervisor Console</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./css/portal.css">
+</head>
+<body>
+
+  <!-- Telemetry Masthead -->
+  <header class="shipyard-masthead">
+    <div class="masthead-primary">
+      <div class="masthead-brand">
+        <div class="brand-stencil-badge">APEX-HSE</div>
+        <div class="brand-titles">
+          <h1>Apex Maritime Safety Intelligence</h1>
+          <div class="titles-sub">Field Supervisor Incident Intake &amp; Multi-Agent Procedure Verification</div>
+        </div>
+      </div>
+
+      <!-- Telemetry & Controls -->
+      <div class="masthead-telemetry">
+        <!-- Live Theme Switcher -->
+        <div class="theme-picker-group">
+          <label for="theme-selector">THEME:</label>
+          <select id="theme-selector" class="theme-select">
+            <option value="excel" selected>Excel Enterprise (Light)</option>
+            <option value="zinc">Zinc Minimalist (Dark)</option>
+            <option value="tactical">Shipyard Tactical (Dark)</option>
+          </select>
+        </div>
+
+        <div class="telemetry-cell" id="telemetry-cell-functions">
+          <span class="signal-sim" id="signal-functions"></span>
+          <span id="label-functions">FUNCTIONS: <strong>SIMULATOR</strong></span>
+        </div>
+        <div class="telemetry-cell" id="telemetry-cell-gpt">
+          <span class="signal-bypassed" id="signal-gpt"></span>
+          <span id="label-gpt">GPT-4o: <strong>BYPASSED (OFFLINE)</strong></span>
+        </div>
+        <div class="telemetry-cell" id="telemetry-cell-quota">
+          <span class="signal-live" id="signal-quota" style="background:#10b981;"></span>
+          <span id="label-quota">QUOTA: <strong>NOMINAL</strong></span>
+        </div>
+
+        <div class="mode-segmented-control" role="group" aria-label="Backend mode">
+          <button type="button" class="mode-btn" data-mode="cloud">Local / Cloud API</button>
+          <button type="button" class="mode-btn active" data-mode="sim">Simulator</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Shipyard Station Ticker (Interactive Shift & Station Context) -->
+    <div class="masthead-secondary-ticker" id="masthead-secondary-ticker">
+      <div class="ticker-item ticker-clickable" id="ticker-item-user" title="Click to switch supervisor persona / shift context">
+        <span class="label">SUPERVISOR:</span>
+        <span class="val" id="ticker-val-supervisor"><span class="ticker-user-badge">👷 G. Rossi</span> &bull; <strong id="ticker-val-sub">Sub 2 (Nordic Electrical)</strong></span>
+      </div>
+      <div class="ticker-item ticker-clickable" id="ticker-item-dock" title="Click to change drydock / berth">
+        <span class="label">DRYDOCK:</span>
+        <span class="val" id="ticker-val-dock">Chantiers de l'Atlantique &bull; Dock 4</span>
+      </div>
+      <div class="ticker-item ticker-clickable" id="ticker-item-vessel" title="Click to change vessel project">
+        <span class="label">VESSEL:</span>
+        <span class="val" id="ticker-val-vessel">Hull S-1048 Outfitting &bull; Hull S-1048</span>
+      </div>
+      <div class="ticker-item ticker-clickable" id="ticker-item-deck" title="Click to change assigned work deck">
+        <span class="label">ASSIGNED DECK:</span>
+        <span class="val" id="ticker-val-deck">Deck 5 (Galley &amp; Pantries)</span>
+      </div>
+      <div class="ticker-item ticker-clickable" id="ticker-item-shift" title="Click to change shift timetable">
+        <span class="label">SHIFT:</span>
+        <span class="val" id="ticker-val-shift">Shift 1 (07:00 &ndash; 15:30 UTC)</span>
+      </div>
+      <button type="button" class="btn-shift-switcher" id="btn-open-shift-modal" title="Switch Shipyard Supervisor or Shift Context">
+        <span>⚙️</span>
+        <span>Switch Shift Context</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Resource Traffic Lights Section (Operational Observability) -->
+  <section class="resource-traffic-section">
+    <div class="resource-traffic-header" id="resource-traffic-header">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <span>Resource Allocation &amp; Modular Health Status</span>
+        <span class="mode-header-tag sim" id="mode-header-tag">🧪 SIMULATOR MODE [CLOUD RESOURCES BYPASSED • ZERO SPEND]</span>
+      </div>
+      <span style="color:var(--tint-emerald); font-weight:700;">[CLICK CARD TO FILTER SYSLOG STREAM]</span>
+    </div>
+    <div class="resource-traffic-grid" id="resource-traffic-grid">
+      <!-- 1. MAF Triad -->
+      <div class="telemetry-resource-card" data-resource-id="MAF">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">⚡</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">Agent Framework (MAF)</span>
+            <span class="resource-card-type">ChatClientAgent Triad</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill online"><span class="signal-live"></span>ONLINE</span>
+          <span class="latency-micro">v3.0.0 &bull; C# 14</span>
+        </div>
+      </div>
+
+      <!-- 2. Azure OpenAI GPT-4o -->
+      <div class="telemetry-resource-card" data-resource-id="OPENAI_LLM">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">🧠</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">Azure OpenAI (GPT-4o)</span>
+            <span class="resource-card-type">Sweden Central &bull; gpt-4o</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill online"><span class="signal-live"></span>ACTIVE</span>
+          <span class="latency-micro" id="res-latency-llm">~520ms</span>
+        </div>
+      </div>
+
+      <!-- 3. Azure AI Search -->
+      <div class="telemetry-resource-card" data-resource-id="AZURE_SEARCH">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">🔍</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">Azure AI Search</span>
+            <span class="resource-card-type">apex-sop-index &bull; 33 chunks</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill online"><span class="signal-live"></span>INDEXED</span>
+          <span class="latency-micro">Hybrid RRF</span>
+        </div>
+      </div>
+
+      <!-- 4. ClosedXML Engine -->
+      <div class="telemetry-resource-card" data-resource-id="CLOSEDXML">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">📊</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">ClosedXML Engine</span>
+            <span class="resource-card-type">APEX-SOP-001 Schema Driver</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill online"><span class="signal-live"></span>READY</span>
+          <span class="latency-micro">Zero-Corrupt</span>
+        </div>
+      </div>
+
+      <!-- 5. HITL Gate 2 Audit -->
+      <div class="telemetry-resource-card" data-resource-id="HITL_GATE">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">🛡️</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">HITL Safety Review</span>
+            <span class="resource-card-type">Maritime Permit Sign-Off</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill amber"><span class="signal-live" style="background:#F59E0B; box-shadow:0 0 6px #F59E0B;"></span>GATE 2</span>
+          <span class="latency-micro">Enforced</span>
+        </div>
+      </div>
+
+      <!-- 6. Azure Blob Storage -->
+      <div class="telemetry-resource-card" data-resource-id="AZURE_BLOB">
+        <div class="resource-card-left">
+          <div class="resource-card-icon">💾</div>
+          <div class="resource-card-info">
+            <span class="resource-card-name">Azure Blob Storage</span>
+            <span class="resource-card-type">generated-workbooks</span>
+          </div>
+        </div>
+        <div class="resource-card-status">
+          <span class="status-pill online"><span class="signal-live"></span>STANDBY</span>
+          <span class="latency-micro">Append-Only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Cockpit Grid -->
+  <main class="console-container">
+
+    <!-- Left Column: Incident Intake Console & Economics -->
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+      <section class="panel-card">
+        <div class="panel-header" style="flex-wrap:wrap; gap:0.5rem;">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Field Safety Intake
+          </h2>
+          <div class="mode-segmented-control" role="group" aria-label="Intake mode">
+            <button type="button" class="view-style-btn active" id="intake-mode-form-btn" data-mode="form">📋 Form View</button>
+            <button type="button" class="view-style-btn" id="intake-mode-chat-btn" data-mode="chat">💬 Chat Interviewer</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- Structured Form View Container -->
+          <div id="form-view-container">
+            <!-- Scenario Presets -->
+            <div class="form-field-group">
+              <label class="form-field-label">Evaluation Scenario Presets</label>
+              <div id="preset-strip" class="preset-grid">
+                <!-- Dynamically populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Incident Input Form -->
+            <form id="incident-form" onsubmit="return false;" style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="form-grid-2">
+                <div class="form-field-group">
+                  <label class="form-field-label" for="project-input">Vessel Project</label>
+                  <input type="text" id="project-input" value="Hull S-1048 Modular Outfitting" required>
+                </div>
+                <div class="form-field-group">
+                  <label class="form-field-label" for="subcontractor-select">Subcontractor Entity</label>
+                  <select id="subcontractor-select">
+                    <!-- Dynamically populated by app.js -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field-group">
+                  <label class="form-field-label" for="deck-input">Deck / Compartment</label>
+                  <input type="text" id="deck-input" value="Deck 5" required>
+                </div>
+                <div class="form-field-group">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                    <label class="form-field-label" for="month-select" style="margin:0;">Reporting Month</label>
+                    <button type="button" id="btn-month-today" class="btn-quick-today" title="Set to current calendar month">TODAY</button>
+                  </div>
+                  <select id="month-select">
+                    <option value="1">January (Row 6)</option>
+                    <option value="2">February (Row 7)</option>
+                    <option value="3">March (Row 8)</option>
+                    <option value="4">April (Row 9)</option>
+                    <option value="5">May (Row 10)</option>
+                    <option value="6">June (Row 11)</option>
+                    <option value="7">July (Row 12)</option>
+                    <option value="8">August (Row 13)</option>
+                    <option value="9" selected>September (Row 14)</option>
+                    <option value="10">October (Row 15)</option>
+                    <option value="11">November (Row 16)</option>
+                    <option value="12">December (Row 17)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                  <label class="form-field-label" for="raw-text-input" style="margin:0;">
+                    <span>Observation Notes / Voice Memo</span>
+                    <span style="font-family:var(--font-tabular); font-size:0.62rem; color:var(--text-muted); margin-left:0.35rem;">RAW FIELD INPUT</span>
+                  </label>
+                  <div style="display:flex; align-items:center; gap:0.4rem;">
+                    <button type="button" id="mic-notes-btn" class="speech-mic-btn" title="Click to speak (Web Speech dictation)">
+                      <span>🎙️</span>
+                      <span id="mic-notes-label">Dictate</span>
+                    </button>
+                    <button type="button" id="btn-polish-notes" class="btn-ai-polish" title="Clean up and normalize voice notes with Maritime HSE AI syntax">
+                      ✨ Polish AI
+                    </button>
+                  </div>
+                </div>
+                <textarea id="raw-text-input" placeholder="Enter safety observation, or click 'Dictate' to speak..."></textarea>
+                <div id="speech-status-bar" class="speech-status-bar" style="display:none;">
+                  <span class="speech-pulse-dot"></span>
+                  <span id="speech-status-text">Listening... speak your observation clearly</span>
+                </div>
+              </div>
+
+              <div class="form-field-group">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                  <label class="form-field-label" for="action-input" style="margin:0;">Immediate Action Taken</label>
+                  <button type="button" id="mic-action-btn" class="speech-mic-btn" title="Dictate immediate action">
+                    <span>🎙️</span>
+                    <span id="mic-action-label">Dictate</span>
+                  </button>
+                </div>
+                <input type="text" id="action-input" placeholder="e.g. Stop work order issued, clinic escort, green tag restored...">
+              </div>
+
+              <button type="button" id="run-pipeline-btn" class="btn-tactical-execute">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Execute Multi-Agent Pipeline
+              </button>
+            </form>
+          </div>
+
+          <!-- Conversational Chatbot Container -->
+          <div id="chat-view-container" style="display:none; flex-direction:column; gap:0.65rem;">
+            <!-- AI Rate Limit & Throttling Cooldown Banner -->
+            <div id="quota-throttle-banner" style="display:none; background:#7f1d1d; border:1px solid #ef4444; border-radius:6px; padding:0.65rem 0.9rem; margin-bottom:0.6rem; color:#fee2e2; align-items:center; gap:0.75rem;">
+              <div style="font-size:1.3rem;">⚠️</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; color:#fca5a5; font-size:0.8rem; letter-spacing:0.04em;">AI RATE LIMIT THROTTLED (HTTP 429)</div>
+                <div style="font-size:0.75rem; color:#e2e8f0; margin-top:2px;">Cloud quota or requests-per-minute ceiling reached. Active cooldown: <strong id="throttle-countdown" style="color:#fbbf24;">30</strong>s remaining.</div>
+              </div>
+            </div>
+
+            <!-- Active Extracted Slots Strip -->
+            <div class="chat-slots-strip" id="chat-slots-strip">
+              <span class="chat-slot-pill" id="slot-project">Project: <em>--</em></span>
+              <span class="chat-slot-pill" id="slot-subcontractor">Sub: <em>--</em></span>
+              <span class="chat-slot-pill" id="slot-deck">Deck: <em>--</em></span>
+              <span class="chat-slot-pill" id="slot-month">Month: <em>--</em></span>
+            </div>
+
+            <!-- Chat Message Timeline -->
+            <div class="chat-timeline" id="chat-timeline">
+              <!-- Dynamically populated by app.js -->
+            </div>
+
+            <!-- Contextual Quick-Reply Chips -->
+            <div class="chat-quick-replies" id="chat-quick-replies">
+              <!-- Dynamically populated by app.js -->
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="chat-input-bar">
+              <input type="text" id="chat-input-field" placeholder="Tell the HSE agent what happened (or click 🎙️)..." autocomplete="off">
+              <button type="button" id="chat-mic-btn" class="speech-mic-btn" title="Speak to chatbot">
+                <span>🎙️</span>
+              </button>
+              <button type="button" id="chat-send-btn" class="chat-send-btn" title="Send message">Send</button>
+            </div>
+            
+            <div id="chat-speech-status-bar" class="speech-status-bar" style="display:none;">
+              <span class="speech-pulse-dot"></span>
+              <span id="chat-speech-status-text">Listening... speak to the agent</span>
+            </div>
+
+            <!-- Chat Live Telemetry & Unit Economics Strip -->
+            <div class="chat-telemetry-bar" id="chat-telemetry-bar">
+              <div class="chat-telemetry-stat">
+                <span class="chat-telemetry-label">LAST MSG COST</span>
+                <span class="chat-telemetry-val" id="chat-last-cost">$0.000000</span>
+                <span class="chat-telemetry-sub" id="chat-last-tokens">0 tokens (0 in &bull; 0 out)</span>
+              </div>
+              <div class="chat-telemetry-stat">
+                <span class="chat-telemetry-label">CHAT SPEND</span>
+                <span class="chat-telemetry-val" id="chat-total-cost">$0.000000</span>
+                <span class="chat-telemetry-sub" id="chat-total-tokens">0 turns &bull; 0 tokens</span>
+              </div>
+              <div class="chat-telemetry-stat">
+                <span class="chat-telemetry-label">AI ENGINE</span>
+                <span class="chat-telemetry-badge" id="chat-llm-engine">GPT-4o (Sweden Central)</span>
+                <span class="chat-telemetry-sub" id="chat-llm-latency">0 ms</span>
+              </div>
+              <div class="chat-telemetry-stat" id="chat-stat-quota">
+                <span class="chat-telemetry-label">RATE LIMIT QUOTA</span>
+                <span class="chat-telemetry-badge" id="chat-quota-badge" style="background:#065f46; color:#34d399;">Nominal &bull; 30k TPM</span>
+                <span class="chat-telemetry-sub" id="chat-quota-detail">500 req &bull; 30.0k tok rem</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Unit Economics & Spend Dashboard Card (Hybrid Billing Model) -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Cloud Unit Economics &amp; Spend Tracker
+          </h2>
+          <span class="trade-tag trade-tag-electrical">SWEDEN CENTRAL</span>
+        </div>
+        <div class="panel-body">
+          <div class="economics-stat-grid">
+            <div class="economics-stat-box">
+              <span class="label">LAST RUN SPEND</span>
+              <span class="val" id="econ-run-cost" style="color:var(--tint-emerald);">$0.000000</span>
+              <span class="sublabel">Per-Run Micro-Cost</span>
+            </div>
+            <div class="economics-stat-box">
+              <span class="label">SESSION SPEND</span>
+              <span class="val" id="econ-cumulative-cost">$0.000000</span>
+              <span class="sublabel">Cumulative Session</span>
+            </div>
+            <div class="economics-stat-box">
+              <span class="label">TOKENS PROCESSED</span>
+              <div class="val-group">
+                <span class="val" id="econ-tokens-val">0</span>
+                <span class="sublabel" id="econ-tokens-detail">0 in &bull; 0 out</span>
+              </div>
+            </div>
+            <div class="economics-stat-box">
+              <span class="label">RUN LATENCY</span>
+              <div class="val-group">
+                <span class="val" id="econ-latency-val">-- ms</span>
+                <span class="sublabel" id="econ-latency-detail">End-to-End Pipeline</span>
+              </div>
+            </div>
+          </div>
+
+          <table class="unit-economics-table">
+            <thead>
+              <tr>
+                <th>Cloud Service</th>
+                <th>Unit Rate Basis</th>
+                <th>Run Cost (USD)</th>
+              </tr>
+            </thead>
+            <tbody id="economics-table-body">
+              <tr>
+                <td><strong>Azure OpenAI (GPT-4o)</strong></td>
+                <td>$0.0025/1k in, $0.010/1k out</td>
+                <td id="cost-cell-openai">$0.000000</td>
+              </tr>
+              <tr>
+                <td><strong>Azure AI Search</strong></td>
+                <td>$0.000100 / hybrid query</td>
+                <td id="cost-cell-search">$0.000000</td>
+              </tr>
+              <tr>
+                <td><strong>Azure Functions</strong></td>
+                <td>$0.0000002 / invocation</td>
+                <td id="cost-cell-func">$0.000000</td>
+              </tr>
+              <tr>
+                <td><strong>Azure Blob Storage</strong></td>
+                <td>$0.000010 / 2 PutBlob ops</td>
+                <td id="cost-cell-blob">$0.000000</td>
+              </tr>
+              <tr>
+                <td><strong>ClosedXML Engine</strong></td>
+                <td>In-Memory Compute</td>
+                <td style="color:var(--tint-emerald);">$0.000000 (Local)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Procedure Pipeline, HITL Gate & Excel Mirror -->
+    <section style="display:flex; flex-direction:column; gap:1.25rem;">
+      
+      <!-- Multi-Agent Procedure Stepper -->
+      <div class="panel-card">
+        <div class="panel-header" style="flex-wrap: wrap; gap: 0.5rem;">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Multi-Agent Procedure &amp; Regulatory Verification
+          </h2>
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <div class="mode-segmented-control" role="group" aria-label="Pipeline view style">
+              <button type="button" class="view-style-btn active" id="view-mode-flow" data-view="flow">Interactive Flow</button>
+              <button type="button" class="view-style-btn" id="view-mode-compact" data-view="compact">Compact View</button>
+            </div>
+            <button type="button" id="toggle-inline-trace-btn" class="trade-tag trade-tag-insulation" style="cursor:pointer; background:none;">📝 In-Card Traces: ON</button>
+            <button type="button" id="toggle-telemetry-drawer-btn" class="trade-tag trade-tag-electrical" style="cursor:pointer; background:none;">🖥️ Telemetry Stream</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div class="conduit-pipeline" id="pipeline-container">
+            
+            <!-- Step 0: Universal Orchestrator -->
+            <div id="step-0-card" class="conduit-node">
+              <div class="node-bullet">0</div>
+              <div class="node-card">
+                <div class="node-header">
+                  <div class="node-title">0. Universal Multi-Agent Orchestrator (Session &amp; Routing)</div>
+                  <span class="agent-tag">UniversalHseOrchestrator</span>
+                </div>
+                <div id="step-0-content" style="color:var(--text-muted); font-size:0.75rem;">
+                  Standby. Ready to coordinate field observation intake...
+                </div>
+                <div class="agent-inline-trace" id="step-0-trace" style="display:none;"></div>
+              </div>
+            </div>
+
+            <!-- Step 1: Intake -->
+            <div id="step-1-card" class="conduit-node">
+              <div class="node-bullet">1</div>
+              <div class="node-card">
+                <div class="node-header">
+                  <div class="node-title">1. Natural Language Intake &amp; Entity Normalization</div>
+                  <span class="agent-tag">IntakeAgent</span>
+                </div>
+                <div id="step-1-content" style="color:var(--text-muted); font-size:0.75rem;">
+                  Awaiting orchestrator dispatch...
+                </div>
+                <div class="agent-inline-trace" id="step-1-trace" style="display:none;"></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Compliance RAG -->
+            <div id="step-2-card" class="conduit-node">
+              <div class="node-bullet">2</div>
+              <div class="node-card">
+                <div class="node-header">
+                  <div class="node-title">2. Regulatory Compliance RAG (Azure AI Search + GPT-4o)</div>
+                  <span class="agent-tag">ComplianceAuditorAgent</span>
+                </div>
+                <div id="step-2-content" style="color:var(--text-muted); font-size:0.75rem;">
+                  Awaiting intake normalization...
+                </div>
+                <div class="agent-inline-trace" id="step-2-trace" style="display:none;"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Human in the loop review -->
+            <div id="step-3-card" class="conduit-node">
+              <div class="node-bullet">3</div>
+              <div class="node-card">
+                <div class="node-header">
+                  <div class="node-title">3. Human-in-the-Loop Safety Review Gate</div>
+                  <span class="trade-tag trade-tag-scaffolding">GATE 2 AUDIT</span>
+                </div>
+                <div id="step-3-content" style="color:var(--text-muted); font-size:0.75rem;">
+                  Awaiting compliance audit...
+                </div>
+                <div class="agent-inline-trace" id="step-3-trace" style="display:none;"></div>
+              </div>
+            </div>
+
+            <!-- Step 4: ClosedXML Execution -->
+            <div id="step-4-card" class="conduit-node">
+              <div class="node-bullet">4</div>
+              <div class="node-card">
+                <div class="node-header">
+                  <div class="node-title">4. Spreadsheet Injection &amp; Cryptographic Proof</div>
+                  <span class="agent-tag">SpreadsheetToolAgent</span>
+                </div>
+                <div id="step-4-content" style="color:var(--text-muted); font-size:0.75rem;">
+                  Awaiting supervisor approval...
+                </div>
+                <div class="agent-inline-trace" id="step-4-trace" style="display:none;"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Authentic Excel Workbook Mirror (APEX-SOP-001 Layout) -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            Excel Workbook Live Mirror (APEX-SOP-001 Project KPI Report)
+          </h2>
+          <span class="trade-tag trade-tag-insulation">REAL EXCEL DATA LOADED</span>
+        </div>
+
+        <div class="excel-deck-container">
+          
+          <!-- Authentic Excel Formula Bar -->
+          <div class="excel-formula-bar">
+            <div id="active-coord-display" class="formula-coord-box">Sub 2!I14</div>
+            <span class="formula-symbol">fx</span>
+            <div id="active-formula-display" class="formula-input-line">=SUM(M$6:M14)</div>
+          </div>
+
+          <!-- Real Subcontractor Tabs Strip -->
+          <div id="sheet-tabs-container" class="excel-tabs-strip">
+            <!-- Dynamically populated by app.js from REAL_EXCEL_DATA -->
+          </div>
+
+          <!-- Real Excel Viewport Table -->
+          <div class="excel-viewport">
+            <table class="excel-grid-table">
+              <thead>
+                <tr>
+                  <th class="col-hdr" style="width:32px;">#</th>
+                  <th class="col-hdr" style="min-width:90px; text-align:left; padding-left:0.5rem;">Month (Row)</th>
+                  <th class="col-hdr">E (Audits)</th>
+                  <th class="col-hdr">G (JSA)</th>
+                  <th class="col-hdr">H (Toolbox)</th>
+                  <th class="col-hdr">I (Hazard Obs)</th>
+                  <th class="col-hdr">J (Near Miss)</th>
+                  <th class="col-hdr">K (Safety Walk)</th>
+                  <th class="col-hdr">M (Hours)</th>
+                  <th class="col-hdr">N (Cumul Hours 🔒)</th>
+                  <th class="col-hdr">O (1st Aid)</th>
+                  <th class="col-hdr">P (MTC)</th>
+                  <th class="col-hdr">Q (RWC)</th>
+                  <th class="col-hdr">R (TRI 🔒)</th>
+                  <th class="col-hdr">S (LTI)</th>
+                </tr>
+              </thead>
+              <tbody id="excel-table-body">
+                <!-- Dynamically populated by app.js from REAL_EXCEL_DATA -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cryptographic Audit Receipt Terminal -->
+      <div id="receipt-box" class="panel-card" style="display:none;">
+        <div class="panel-header">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Cryptographic Audit Receipt (SHA-256 Verified)
+          </h2>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" id="download-xlsx-btn" class="trade-tag trade-tag-insulation" style="cursor:pointer; background:none;">Download XLSX</button>
+            <button type="button" id="download-receipt-btn" class="trade-tag trade-tag-electrical" style="cursor:pointer; background:none;">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div style="font-family:var(--font-tabular); font-size:0.72rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+            <span>SHA-256 HASH: <code id="receipt-checksum" style="color:var(--text-code);">...</code></span>
+            <span style="color:var(--tint-emerald); font-weight:700;">[IMMUTABLE PROOF]</span>
+          </div>
+          <div class="audit-terminal-card">
+            <pre id="receipt-json">...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Collapsible Telemetry Drawer (Toggled by Header Button) -->
+      <div id="telemetry-drawer-card" class="panel-card" style="display:none;">
+        <div class="panel-header">
+          <h2>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+            System Telemetry &amp; Raw Event Stream (syslog)
+          </h2>
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="syslog-filter-btn active" data-level="ALL">ALL</button>
+            <button type="button" class="syslog-filter-btn" data-level="INFO">INFO</button>
+            <button type="button" class="syslog-filter-btn" data-level="CALL">CALL</button>
+            <button type="button" class="syslog-filter-btn" data-level="DEBUG">DEBUG</button>
+            <button type="button" class="syslog-filter-btn" data-level="WARN">WARN</button>
+            <button type="button" class="syslog-filter-btn" data-level="SUCCESS">SUCCESS</button>
+            <button type="button" id="syslog-clear-logs-btn" class="syslog-clear-btn">CLEAR</button>
+            <button type="button" id="close-telemetry-drawer-btn" class="trade-tag trade-tag-insulation" style="cursor:pointer; background:none;">HIDE DRAWER</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <!-- Multi-Agent Usage & Quota Ledger -->
+          <div class="agent-ledger-card" style="background:var(--bg-card, #1e293b); border:1px solid var(--border-color, #334155); border-radius:6px; padding:0.75rem 1rem; margin-bottom:0.75rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-weight:700; font-size:0.8rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em;">Multi-Agent Usage &amp; Quota Ledger</span>
+              <span id="ledger-session-spend" style="font-weight:700; font-size:0.8rem; color:#34d399;">Session Spend: $0.000000</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:0.75rem; text-align:left;">
+                <thead>
+                  <tr style="border-bottom:1px solid #334155; color:#94a3b8;">
+                    <th style="padding:4px 8px;">Agent / Component</th>
+                    <th style="padding:4px 8px;">Calls</th>
+                    <th style="padding:4px 8px;">Prompt Tok</th>
+                    <th style="padding:4px 8px;">Comp Tok</th>
+                    <th style="padding:4px 8px;">Est. Cost</th>
+                    <th style="padding:4px 8px;">Avg Latency</th>
+                  </tr>
+                </thead>
+                <tbody id="agent-ledger-tbody">
+                  <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:4px 8px; font-weight:600; color:#e2e8f0;">ChatIntakeAgent</td>
+                    <td style="padding:4px 8px;" id="ledger-chat-calls">0</td>
+                    <td style="padding:4px 8px;" id="ledger-chat-prompt">0</td>
+                    <td style="padding:4px 8px;" id="ledger-chat-comp">0</td>
+                    <td style="padding:4px 8px;" id="ledger-chat-cost">$0.000000</td>
+                    <td style="padding:4px 8px;" id="ledger-chat-latency">0 ms</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:4px 8px; font-weight:600; color:#e2e8f0;">FieldIntakeAgent</td>
+                    <td style="padding:4px 8px;" id="ledger-field-calls">0</td>
+                    <td style="padding:4px 8px;" id="ledger-field-prompt">0</td>
+                    <td style="padding:4px 8px;" id="ledger-field-comp">0</td>
+                    <td style="padding:4px 8px;" id="ledger-field-cost">$0.000000</td>
+                    <td style="padding:4px 8px;" id="ledger-field-latency">0 ms</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:4px 8px; font-weight:600; color:#e2e8f0;">ComplianceRagAuditor</td>
+                    <td style="padding:4px 8px;" id="ledger-rag-calls">0</td>
+                    <td style="padding:4px 8px;" id="ledger-rag-prompt">0</td>
+                    <td style="padding:4px 8px;" id="ledger-rag-comp">0</td>
+                    <td style="padding:4px 8px;" id="ledger-rag-cost">$0.000000</td>
+                    <td style="padding:4px 8px;" id="ledger-rag-latency">0 ms</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #1e293b;">
+                    <td style="padding:4px 8px; font-weight:600; color:#e2e8f0;">WorkflowCoordinator</td>
+                    <td style="padding:4px 8px;" id="ledger-coord-calls">0</td>
+                    <td style="padding:4px 8px;" id="ledger-coord-prompt">0</td>
+                    <td style="padding:4px 8px;" id="ledger-coord-comp">0</td>
+                    <td style="padding:4px 8px;" id="ledger-coord-cost">$0.000000</td>
+                    <td style="padding:4px 8px;" id="ledger-coord-latency">0 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="syslog-body" id="syslog-terminal-body">
+            <div class="syslog-line">
+              <span class="syslog-ts">--:--:--.---</span>
+              <span class="syslog-src syslog-src-ORCHESTRATOR">ORCH</span>
+              <span class="syslog-level syslog-level-INFO">SYS</span>
+              <span class="syslog-msg">Apex Marine Maritime HSE Telemetry Stream initialized. Awaiting pipeline execution...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </section>
+  </main>
+
+  <!-- Shipyard Supervisor & Shift Context Modal -->
+  <div id="shift-context-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badge">MARITIME SHIFT ACCESS</div>
+          <h3 class="modal-title">Shipyard Supervisor Sign-In &amp; Shift Context</h3>
+          <p class="modal-subtitle">Binds active supervisor identity, subcontractor trade allocation, vessel compartment, and shift timetable.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-shift-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Quick Select Persona Cards -->
+        <div class="persona-section">
+          <label class="form-field-label">Quick Select Pre-Configured Supervisor Identity:</label>
+          <div class="persona-grid" id="persona-grid">
+            <!-- Dynamically populated or rendered -->
+          </div>
+        </div>
+
+        <hr class="modal-divider">
+
+        <!-- Detailed Shift & Assignment Form -->
+        <form id="shift-context-form" onsubmit="return false;" class="modal-form-grid">
+          <div class="form-grid-2">
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-supervisor-name">Supervisor Name</label>
+              <input type="text" id="shift-supervisor-name" value="G. Rossi" required>
+            </div>
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-subcontractor-select">Subcontractor Trade Entity (Excel Sheet)</label>
+              <select id="shift-subcontractor-select">
+                <!-- Dynamically populated from SUBCONTRACTOR_LIST -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-vessel-select">Vessel Refit Project</label>
+              <select id="shift-vessel-select">
+                <option value="Hull S-1048 Modular Outfitting" selected>Hull S-1048 Modular Outfitting &bull; Hull S-1048</option>
+                <option value="Project Horizon Refit">Project Horizon Refit &bull; Hull 512</option>
+                <option value="Vessel Voyager Drydock">Vessel Voyager Drydock &bull; Berth 4</option>
+                <option value="Offshore Platform Titan">Offshore Platform Titan &bull; Module B</option>
+              </select>
+            </div>
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-drydock-select">Shipyard &amp; Berth / Drydock</label>
+              <select id="shift-drydock-select">
+                <option value="Chantiers de l'Atlantique • Dock 4" selected>Chantiers de l'Atlantique &bull; Dock 4</option>
+                <option value="Meyer Turku • Drydock 1">Meyer Turku &bull; Drydock 1</option>
+                <option value="Grand Bahama Shipyard • Berth 2">Grand Bahama Shipyard &bull; Berth 2</option>
+                <option value="Fincantieri Monfalcone • Drydock 3">Fincantieri Monfalcone &bull; Drydock 3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-deck-select">Assigned Work Deck</label>
+              <select id="shift-deck-select">
+                <option value="Deck 3">Deck 3 (Auxiliary Machinery &amp; Bilges)</option>
+                <option value="Deck 4">Deck 4 (Provisioning &amp; Crew Mess)</option>
+                <option value="Deck 5" selected>Deck 5 (Main Galley &amp; Pantries)</option>
+                <option value="Deck 6">Deck 6 (Public Promenade &amp; Lounges)</option>
+                <option value="Deck 7">Deck 7 (Passenger Staterooms Forward)</option>
+                <option value="Deck 8">Deck 8 (Passenger Staterooms Aft)</option>
+                <option value="Deck 9">Deck 9 (HVAC Fan Rooms &amp; Trunks)</option>
+                <option value="Deck 12">Deck 12 (Sun Deck, Spa &amp; Pools)</option>
+              </select>
+            </div>
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-timetable-select">Active Shift Schedule</label>
+              <select id="shift-timetable-select">
+                <option value="Shift 1 (07:00 – 15:30 UTC)" selected>Shift 1: Morning (07:00 &ndash; 15:30 UTC)</option>
+                <option value="Shift 2 (15:30 – 23:30 UTC)">Shift 2: Swing (15:30 &ndash; 23:30 UTC)</option>
+                <option value="Shift 3 (23:30 – 07:00 UTC)">Shift 3: Night (23:30 &ndash; 07:00 UTC)</option>
+              </select>
+            </div>
+            <div class="form-field-group">
+              <label class="form-field-label" for="shift-password-input">Safety Badge PIN / Credential</label>
+              <input type="password" id="shift-password-input" value="1234" placeholder="Enter PIN (e.g. 1234)">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" id="btn-cancel-shift-modal">Cancel</button>
+        <button type="button" class="btn-modal-save" id="btn-save-shift-modal">
+          <span>⚓</span>
+          <span>Save &amp; Bind Shift Context</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

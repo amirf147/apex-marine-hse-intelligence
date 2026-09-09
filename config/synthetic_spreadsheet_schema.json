@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApexMaritimeHseWorkbookSchema",
+  "description": "Declarative sheet and coordinate schema reverse-engineered from synthetic workbook template",
+  "workbook_file": "Apex_Maritime_HSE_Monthly_Template.xlsx",
+  "topology": {
+    "dashboard_sheet": "EXECUTIVE_DASHBOARD",
+    "event_register_sheet": "FIELD_EVENT_REGISTER",
+    "subcontractor_sheets": [
+      "SUB-01_AuraScaffolding",
+      "SUB-02_KupittaaHvac",
+      "SUB-03_BalticElectrical",
+      "SUB-04_TurkuJoinery",
+      "SUB-05_NordicPipe",
+      "SUB-06_SkagerrakInsul",
+      "SUB-07_SuomiDeck",
+      "SUB-08_FinProFire"
+    ]
+  },
+  "subcontractor_template_coordinates": {
+    "metadata": {
+      "subcontractor_name_cell": "A1",
+      "trade_cell": "B2",
+      "month_cell": "D2",
+      "project_cell": "B3",
+      "status_cell": "D3"
+    },
+    "exposure_hours": {
+      "direct_hours_cell": "C8",
+      "subcontracted_hours_cell": "C9",
+      "total_exposure_hours_cell": "C10",
+      "headcount_cell": "C11"
+    },
+    "proactive_indicators": {
+      "toolbox_talks": "C14",
+      "hse_audits": "C15",
+      "job_safety_analysis": "C16",
+      "hazard_observations": "C17",
+      "near_misses": "C18",
+      "tr_correct_items": "C19",
+      "tr_incorrect_items": "C20",
+      "calculated_tr_index": "C21"
+    },
+    "lagging_indicators": {
+      "first_aid": "C24",
+      "medical_treatment": "C25",
+      "restricted_work": "C26",
+      "lost_time_incident": "C27",
+      "total_recordable_injuries": "C28",
+      "lost_workdays": "C29",
+      "commuting_incidents": "C30",
+      "environmental_spills": "C31"
+    },
+    "corrective_actions": {
+      "open_actions": "C34",
+      "closed_actions": "C35",
+      "overdue_actions": "C36",
+      "compliance_status": "C37"
+    },
+    "formula_cells": [
+      {
+        "coordinate": "C10",
+        "formula": "=C8+C9",
+        "label": "Total Monthly Exposure Hours"
+      },
+      {
+        "coordinate": "C21",
+        "formula": "=IF((C19+C20)>0, (C19/(C19+C20))*100, 100.0)",
+        "label": "Calculated TR-indeksi (%)"
+      },
+      {
+        "coordinate": "C28",
+        "formula": "=C25+C26+C27",
+        "label": "Total Recordable Injuries (TRI)"
+      },
+      {
+        "coordinate": "C37",
+        "formula": "=IF(C27>0, \"ACTION REQUIRED\", IF(C21<85, \"WARNING\", \"COMPLIANT\"))",
+        "label": "Subcontractor Compliance Status"
+      }
+    ]
+  },
+  "event_register_columns": {
+    "event_id": "A",
+    "date": "B",
+    "time": "C",
+    "subcontractor_id": "D",
+    "deck___zone": "E",
+    "event_type": "F",
+    "hazard_category": "G",
+    "severity_potential": "H",
+    "immediate_action_taken": "I",
+    "hierarchy_of_controls": "J",
+    "responsible_person": "K",
+    "status": "L"
+  },
+  "subcontractor_roster": [
+    "SUB-01_AuraScaffolding",
+    "SUB-02_KupittaaHvac",
+    "SUB-03_BalticElectrical",
+    "SUB-04_TurkuJoinery",
+    "SUB-05_NordicPipe",
+    "SUB-06_SkagerrakInsul",
+    "SUB-07_SuomiDeck",
+    "SUB-08_FinProFire"
+  ]
+}

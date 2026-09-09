@@ -1,0 +1,340 @@
+{
+  "metadata": {
+    "system": "Apex Marine HSE Intelligence Subsystem",
+    "version": "1.0.0",
+    "total_chunks": 33,
+    "source_directory": "data\\synthetic_raw\\documents"
+  },
+  "chunks": [
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_1",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 1",
+      "section_title": "Project Scope & Geographic Outfitting Boundaries",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "1 Project Scope & Geographic Outfitting Boundaries\n\nApex Marine EPC Ltd. is contracted to deliver turnkey modular interior spaces for Vessel Hull S-1048 currently under\nconstruction at the Turku shipyard drydock.\nThe contractual scope covers architectural outfitting, MEP interconnects, and furnishing across:\n  Decks 7 & 8: Standard passenger modular cabins (940 staterooms).\n  Deck 9: Premium suites, public verandas, and lift lobby corridors.\n  Deck 10: Crew accommodation, mess rooms, and technical pantries.\n  Deck 11: Main galley, cold storage, and centralized catering preparation areas.\n Every contractor working within these physical boundaries must operate under this execution plan."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_2",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 2",
+      "section_title": "Multi-Tier Shared Workplace Governance",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "2 Multi-Tier Shared Workplace Governance\n\nUnder Chapter 5 of the Finnish Occupational Safety and Health Act (Työturvallisuuslaki 738/2002), construction and outfitting\naboard Hull S-1048 constitutes a shared workplace (yhteinen työpaikka). Command responsibilities are structured as follows:\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 1 of 3\n\n\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■                    WORKSITE GOVERNANCE & SAFETY COMMAND STRUCTURE                       ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ SHIPYARD AUTHORITY (Principal Employer / Päätoteuttaja)                                 ■\n■  Manages gate access, drydock crane scheduling, basin emergency siren, main power.    ■\n■  Enforces yard-wide traffic rules, dock speed limits, and tax number register.        ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ APEX MARINE EPC LTD. (Turnkey General Outfitting Contractor)                            ■\n■  Area safety responsibility for Decks 7 through 11, Fire Zones 1 through 5.           ■\n■  Issues Permits to Work (PTW) for hot work, confined spaces, and high-risk rigging.   ■\n■  Executes weekly TR-mittaus inspections and audits subcontractor compliance.          ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ TRADE SUBCONTRACTORS (Tier-1 Installation Partners: SUB-01 to SUB-08)                   ■\n■  Conducts daily pre-shift Toolbox Talks and submits monthly exposure man-hours.       ■\n■  Enforces certified trade practices (certified welders, licensed electricians).      ■\n■  Reports all near-misses, injuries, and unsafe conditions within current shift.       ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■"
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_3",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 3",
+      "section_title": "High-Risk Operational Controls & Permit-to-Work (PTW) System",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "PersonalProtectiveEquipment",
+      "content": "3 High-Risk Operational Controls & Permit-to-Work (PTW) System\n\nHigh-risk outfitting activities require an authorized, written Permit to Work signed by the Apex Marine Area Safety Officer prior\nto work commencement.\n3.1 Hot Work Operations (SPEK Tulityöstandardi)\nHot work involves welding, cutting, grinding, or any flame/spark-producing operation:\n 1. Tulityökortti Requirement: Every worker performing hot work must hold a valid Finnish SPEK Hot Work Card\n (*Tulityökortti*) or verified shipyard hot work passport.\n2. Combustible Clearance & Shielding: All flammable materials, combustible insulation, and packaging must be removed\n within a 10-meter radius. Deck penetrations, scuppers, and cable transits must be sealed with certified fire blankets.\n3. Atmospheric LEL Verification: Where flammable gases or vapors may exist, the atmosphere must be verified at 0%\n Lower Explosive Limit (LEL) with a calibrated gas detector.\n4. Dedicated Fire Watch: A designated fire watch equipped with a minimum of two 12 kg ABC dry powder extinguishers must\n remain on continuous standby during the work and for at least 60 minutes after hot work ends."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_3_2",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 3.2",
+      "section_title": "Confined and Enclosed Space Entry",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "EngineeringControls",
+      "content": "3.2 Confined and Enclosed Space Entry\n\nA confined space includes double bottoms, cofferdams, pipe tunnels, void tanks, and unventilated cabin modules:\n 1. Atmospheric Testing Sequence: Continuous atmospheric testing must be performed and recorded on the entry permit\n before any person enters:\n Oxygen ($O_2$): Between 20.9% and 23.5% by volume.\n  Flammable Gas: Less than 1% of Lower Explosive Limit (LEL).\n  Carbon Monoxide ($CO$): Less than 25 ppm.\n  Hydrogen Sulfide ($H_2S$): Less than 10 ppm.\n 2. Forced Ventilation: Continuous mechanical forced extraction or fresh air supply must operate throughout the occupancy\n period.\n3. Safety Attendant (*Luukkumies*): A dedicated, trained entry watchman must remain stationed at the compartment\n entrance at all times, maintaining an entry/exit headcount log.\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 2 of 3\n\n\n3.3 Work at Heights & Scaffolding Tagging (*VnA 205/2009*)\n 1. Scaffold Tagging System: All modular mobile towers and tubular staging must display an official inspection tag signed by\n Aura Scaffolding & Access Oy (SUB-01):\n Green Tag (\"SAFE FOR USE\"): Inspected within the last 7 calendar days, full guardrails installed (top rail at 1.0 m, mid rail\n at 0.5 m, toe board at 0.15 m).\n Red Tag (\"DO NOT USE\"): Incomplete structure, damaged components, or undergoing alteration.\n 2. 100% Tie-Off Rule: When working from temporary staging, mobile elevated work platforms (MEWP), or deck edges where\n fall distance exceeds 2.0 meters, workers must wear full-body harnesses tied off to rated overhead lifelines."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_3_4",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 3.4",
+      "section_title": "Temporary Shore Power & Electrical Safety",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "3.4 Temporary Shore Power & Electrical Safety\n\n1. RCD Protection: All 230V and 400V temporary power distribution boards must be protected by 30mA Residual Current\n Devices (*vikavirtasuoja*).\n2. Cable Elevators: Extension cords and welding cables must be suspended at least 2.2 meters above deck passageways\n using S-hooks or non-conductive cable hangers to maintain clear corridors."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_4",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 4",
+      "section_title": "Subcontractor Qualification & Tax Number Compliance",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4 Subcontractor Qualification & Tax Number Compliance\n\nUnder Finnish legislation (Laki tilaajan selvitysvelvollisuudesta ja vastuusta ulkopuolista työvoimaa käytettäessä 1233/2006):\n 1. Tax Number Register (*Veronumerorekisteri*): Every worker must wear an official photo ID card displaying their Finnish\n tax number (*veronumero*) verified against the public Tax Administration database.\n2. Site Safety Induction: No worker may enter Hull S-1048 without completing the Apex Marine Site Safety Induction and the\n Shipyard Yard Safety Course."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_5",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 5",
+      "section_title": "Emergency Response & Evacuation Protocol",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "5 Emergency Response & Evacuation Protocol\n\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■                           EMERGENCY EVACUATION SEQUENCE                                 ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ 1. ALARM SOUNDED: Intermittent shipyard horn signal (7 short blasts + 1 long blast).    ■\n■ 2. IMMEDIATE STOP: De-energize equipment, isolate gas bottles, exit compartment.        ■\n■ 3. EVACUATION ROUTE: Follow green photoluminescent signs along primary corridor routes. ■\n■ 4. MUSTER LOCATION: Drydock Basin Gate 4 Assembly Area (Apex Marine EPC Signboard).     ■\n■ 5. HEADCOUNT ROLL CALL: Foremen report missing workers within 5 minutes of arrival.     ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n Emergency Medical Center: Shipyard Health Center (Building B-12, Ext: 2222 or Mobile: +358 2 112 000).\n  Fire & Chemical Rescue: Central Shipyard Fire Brigade (Ext: 1120 or VHF Channel 16)."
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_6",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 6",
+      "section_title": "Document History & Revision Record",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "6 Document History & Revision Record\n\nRevision\nEffective Date\nAuthor / Title\nDescription of Change"
+    },
+    {
+      "chunk_id": "APEX-HSEP-003_SEC_01_00",
+      "document_title": "APEX-HSEP-003_Turnkey_Outfitting_HSE_Plan.pdf",
+      "document_id": "APEX-HSEP-003",
+      "clause_citation": "APEX-HSEP-003 Section 01.00",
+      "section_title": "2026-09-01",
+      "standard_reference": "Finnish Työturvallisuuslaki 738/2002, VnA 205/2009, SPEK Hot Work Standards, ISO 45001:2018",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "01.00 2026-09-01\n\nA. Farhadi / Lead Systems\nArchitect\nInitial baseline release for Vessel\nHull S-1048 outfitting execution.\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 3 of 3"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_1",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 1",
+      "section_title": "Executive Purpose & Governance Scope",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "1 Executive Purpose & Governance Scope\n\nApex Marine EPC Ltd. operates as a turnkey maritime interior and outfitting contractor in high-density shipyard environments.\nThis procedure formalizes the mandatory requirements for recording, calculating, and reporting Health, Safety, and\nEnvironmental (HSE) performance metrics across all turnkey project areas and participating trade subcontractors.\nCompliance with this standard is contractually binding for all Tier-1 and Tier-2 trade subcontractors operating under Apex\nMarine EPC site supervision."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_2",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 2",
+      "section_title": "Statutory Regulatory Framework",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "2 Statutory Regulatory Framework\n\nThis standard integrates statutory metrics across three governing jurisdictions to satisfy Finnish authorities, international\nshipowners, and classification societies:\n 1. Finnish Statutory Law (*Työturvallisuuslaki 738/2002* & *VnA 205/2009*): Mandates coordinated safety governance at\n shared workplaces (*yhteinen työpaikka*), weekly maintenance inspections (*kunnossapitotarkastus*), and statutory\naccident reporting to the Regional State Administrative Agency (*Aluehallintovirasto*, AVI).\n2. ISO 45001:2018 (Clause 9.1 - Monitoring, Measurement, Analysis and Performance Evaluation): Establishes\n structured criteria for leading and lagging indicators to demonstrate continual improvement.\n3. OSHA 29 CFR 1904 / 1915 (Maritime Outfitting): Establishes normalized recording criteria for Total Recordable Incident\n Rates (TRIR) on projects delivered to North American shipowners."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_3",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 3",
+      "section_title": "Standardized Safety Indicator Taxonomy",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "3 Standardized Safety Indicator Taxonomy\n\nAll project personnel and subcontractors must categorize field safety records into the following authorized categories:"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_3_1",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 3.1",
+      "section_title": "Leading (Proactive) Indicators",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "3.1 Leading (Proactive) Indicators\n\nLeading indicators measure proactive interventions designed to identify and eliminate hazards before incidents occur:\nCode\nIndicator Name\nOperational Definition &\nAccounting Rules\nVerification Evidence\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 1 of 4\n\n\nLEAD-AUD\nHSE Audits\nFormal site inspections\nevaluating subcontractor process\ncompliance against ISO 45001\ncriteria.\nCompleted HSE Audit Protocol\nwith non-conformance tracker.\nLEAD-TBT\nToolbox Talks (TBT)\nPre-shift safety briefings\nconducted daily by subcontractor\nforemen before commencing\ndeck work. Minimum 10 minutes.\nSigned daily attendance roster\nwith discussed hazard topics.\nLEAD-JSA\nJob Safety Analysis (JSA)\nTask-specific risk assessments\ncompleted before executing\nnon-routine or high-risk tasks\n(e.g., hot work, heavy crane lifts).\nApproved JSA form signed by\nApex Marine Area Safety Officer.\nLEAD-HO\nHazard Observation (HO)\nDocumented unsafe act,\ncondition, or procedural violation\nidentified and corrected on deck.\nField Hazard Observation Slip\nlogged in\nFIELD_EVENT_REGISTER.\nLEAD-NM\nNear-Miss Report (NM)\nUnplanned event that caused no\npersonal injury or property\ndamage but had realistic\npotential to do so under altered\ntiming.\nNear-Miss Investigation Report\nwith 5-Why root cause analysis.\nLEAD-TR\nTR-mittaus Safety Walk\nWeekly standardized inspection\nof working practices, scaffolding,\nmachinery, fall protection, and\nhousekeeping under *VnA\n205/2009*.\nOfficial TR-mittaus scoring rubric\ncalculating TR-indeksi (%)."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_3_2",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 3.2",
+      "section_title": "Lagging (Reactive) Indicators",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "3.2 Lagging (Reactive) Indicators\n\nLagging indicators measure physical injury events, lost working capacity, and environmental releases:\nCode\nIndicator Name\nClassification Threshold &\nInclusions\nRecordable Status\nLAG-FA\nFirst Aid Case (FA)\nMinor cuts, burns, eye irritations,\nor bruises treatable on site by\ncertified first aiders without\nphysician intervention. 0 lost\nworkdays.\nNon-Recordable (Excluded from\nTRIR/LTIFR).\nLAG-MTI\nMedical Treatment Injury (MTI)\nAny injury requiring treatment\nbeyond first aid administered by\na licensed physician or\nparamedic, without absence\nbeyond the event date.\nRecordable (Included in TRIR;\nexcluded from LTIFR).\nLAG-RWC\nRestricted Work Case (RWC)\nInjury where the employee\nremains on site but is temporarily\nassigned to modified duties or\ncannot perform routine core\ntasks.\nRecordable (Included in TRIR;\nexcluded from LTIFR).\nLAG-LTI\nLost Time Incident (LTI)\nWorkplace injury preventing the\nworker from resuming normal\nduties on any scheduled working\nshift following the date of\noccurrence.\nRecordable (Included in both\nTRIR and LTIFR).\nLAG-DIS\nPermanent Disability\n(PPD/PTD)\nInjury resulting in permanent\nanatomical loss or irreversible\nfunctional impairment.\nRecordable (Triggers immediate\nstatutory review).\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 2 of 4\n\n\nLAG-FAT\nWorkplace Fatality\nDeath resulting directly from a\nwork-related industrial accident.\nRecordable (Immediate drydock\noperational shutdown).\nLAG-ENV\nEnvironmental Spill\nUncontrolled release of\nhazardous chemicals, solvent\npaint, diesel, or glycol exceeding"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_5",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 5",
+      "section_title": "liters to deck, bilges, or",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "5 liters to deck, bilges, or\n\nseawater.\nStatutory Release (Logged in\nEnvironmental Register).\nLAG-DAY\nLost Workdays\nCumulative calendar days of\nphysician-certified sick leave\ndirectly attributable to workplace\nLTIs.\nSeverity Factor (Drives Severity\nRate calculations)."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_4",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 4",
+      "section_title": "Mathematical Rate Calculations & Normalization Formulas",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4 Mathematical Rate Calculations & Normalization Formulas\n\nAll safety intelligence engines and reporting spreadsheets must implement the exact mathematical expressions below without\ndeviation:"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_4_1",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 4.1",
+      "section_title": "Total Recordable Incident Rate (OSHA TRIR per 200,000 hours)",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4.1 Total Recordable Incident Rate (OSHA TRIR per 200,000 hours)\n\n$$\\text{TRIR} = \\frac{(\\text{MTI} + \\text{RWC} + \\text{LTI} + \\text{Fatalities}) \\times 200{,}000}{\\text{Total Workforce Exposure\nHours Worked}}$$\n  Calculation Baseline: Standardized to 100 full-time equivalent (FTE) employees working 40 hours per week for 50 weeks\n per annum.\n Target Threshold: Apex Marine EPC Project Target $\\text{TRIR} < 0.50$."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_4_2",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 4.2",
+      "section_title": "Lost Time Injury Frequency Rate (European LTIFR per 1,000,000 hours)",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4.2 Lost Time Injury Frequency Rate (European LTIFR per 1,000,000 hours)\n\n$$\\text{LTIFR} = \\frac{\\text{LTI Count} \\times 1{,}000{,}000}{\\text{Total Workforce Exposure Hours Worked}}$$\n  Calculation Baseline: European standard industrial benchmark per one million man-hours worked.\n  Target Threshold: Apex Marine EPC Project Target $\\text{LTIFR} < 0.80$.\n \n4.3 Finnish Construction Safety Index (TR-indeksi %)\n$$\\text{TR-indeksi (\\%)} = \\frac{\\text{Correct Observations}}{\\text{Correct Observations} + \\text{Incorrect Observations}} \\times\n100$$\n  Calculation Baseline: Statutory weekly evaluation covering 6 physical inspection categories under *VnA 205/2009*.\n  Target Threshold: Apex Marine EPC Project Target $\\text{TR-indeksi} \\ge 92.0\\%$. Any subcontractor score below\n $85.0\\%$ mandates an emergency safety intervention."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_4_4",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 4.4",
+      "section_title": "Lost Workday Severity Rate (SR per 200,000 hours)",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4.4 Lost Workday Severity Rate (SR per 200,000 hours)\n\n$$\\text{Severity Rate} = \\frac{\\text{Total Lost Workdays} \\times 200{,}000}{\\text{Total Workforce Exposure Hours Worked}}$$"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_5",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 5",
+      "section_title": "Monthly Reporting Cadence & Subcontractor Obligations",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "5 Monthly Reporting Cadence & Subcontractor Obligations\n\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 3 of 4\n\n\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■                          MONTHLY REPORTING TIMELINE & CUT-OFFS                          ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ MILESTONE                              ■ STATUTORY DEADLINE                             ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ 1. Shift-Level Observation Submission  ■ Daily by 18:00 (Logged in FIELD_EVENT_REGISTER)■\n■ 2. Subcontractor Monthly Return Cut-off■ 1st Business Day of Month, 12:00 EET           ■\n■ 3. Automated Validation & Audit Receipt■ 2nd Business Day of Month, 10:00 EET           ■\n■ 4. Executive Dashboard Approval        ■ 3rd Business Day of Month, 16:00 EET           ■\n■ 5. Yard Authority & Owner Distribution ■ 4th Business Day of Month, 12:00 EET           ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n1. Subcontractor Monthly Return (Tabs SUB-01 to SUB-08): Each trade subcontractor foreman must complete their\n designated monthly worksheet by the 1st business day of each calendar month.\n2. Zero-Manhour Rule: Subcontractors reporting zero exposure hours without prior written notification of site demobilization\n will trigger a compliance non-conformance flag.\n3. Formula Protection Mandate: Subcontractor users must never override formula-protected cells in rows calculating rates\n or cumulative totals. Any formula modification invalidates the submission."
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_6",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 6",
+      "section_title": "Document History & Revision Record",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "6 Document History & Revision Record\n\nRevision\nEffective Date\nAuthor / Title\nDescription of Change"
+    },
+    {
+      "chunk_id": "APEX-SOP-001_SEC_01_00",
+      "document_title": "APEX-SOP-001_KPI_Reporting_Standard.pdf",
+      "document_id": "APEX-SOP-001",
+      "clause_citation": "APEX-SOP-001 Section 01.00",
+      "section_title": "2026-09-01",
+      "standard_reference": "ISO 45001:2018 (Clause 9.1), Finnish Työturvallisuuslaki 738/2002, OSHA 29 CFR 1904",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "01.00 2026-09-01\n\nA. Farhadi / Lead Systems\nArchitect\nInitial baseline release for Apex\nMarine EPC turnkey operations.\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 4 of 4"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_1",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 1",
+      "section_title": "Executive Purpose & Field Mandate",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "1 Executive Purpose & Field Mandate\n\nThis procedure establishes the operational process for identifying, reporting, triaging, investigating, and closing out safety\nobservations, near-misses, and workplace incidents across Apex Marine EPC outfitting areas.\nEvery individual working aboard Hull S-1048 holds the statutory authority and professional responsibility to intervene when\nwitnessing unsafe work."
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_2",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 2",
+      "section_title": "Core Definitions & Operational Classifications",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "Elimination",
+      "content": "2 Core Definitions & Operational Classifications\n\nField records logged by supervisors must distinguish clearly between proactive observations and lagging incidents:\n 1. Unsafe Condition: A physical hazard, equipment defect, environmental deficiency, or lack of safeguarding that increases\n the risk of injury (e.g., missing handrails on a scaffold tower, unshielded deck opening, severed cable insulation).\n2. Unsafe Act: Human behavior that violates established safety procedures, neglects mandatory PPE, or bypasses protective\n engineering controls (e.g., grinding without face shield, failing to tie off at heights, smoking outside designated zones).\n3. Near-Miss (Läheltä piti): An unplanned event that did not cause injury or property damage, but where a slight alteration in\n timing, positioning, or physical conditions would have resulted in serious harm.\n4. Hierarchy of Controls: The mandatory sequence for determining corrective actions:\n  Level 1: Elimination: Physically remove the hazard completely.\n  Level 2: Substitution: Replace the hazard with a non-hazardous material or lower-energy process.\n  Level 3: Engineering Controls: Isolate people from the hazard through physical barriers, ventilation, or interlocks.\n  Level 4: Administrative Controls: Alter working methods via permits, procedures, warnings, and training.\n  Level 5: PPE: Protect the individual worker with specialized safety equipment as the final line of defense."
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_3",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 3",
+      "section_title": "The 7-Stage Observation Lifecycle",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "EngineeringControls",
+      "content": "3 The 7-Stage Observation Lifecycle\n\nAll observations submitted by field supervisors follow a rigid 7-stage lifecycle:\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 1 of 4\n\n\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■                           THE 7-STAGE OBSERVATION LIFECYCLE                             ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\n■ [1. Identification] ■■■ [2. Immediate Containment] ■■■ [3. Digital Field Logging]        ■\n■                                                                     ■                   ■\n■ [6. TBT Sharing]   ■■■ [5. Hierarchy of Controls]  ■■■ [4. Risk Matrix Prioritization] ■\n■        ■                                                                                ■\n■        ▼                                                                                ■\n■ [7. Physical Closeout Verification]                                                     ■\n■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■\n■■■■\nStage 1: Identification\nA supervisor or tradesperson detects an unsafe act, defective condition, or near-miss on deck or in a modular accommodation\ncompartment.\nStage 2: Immediate Containment\nThe discovering observer takes immediate action to prevent injury:\n  Halt work immediately if danger is imminent.\n  Install temporary physical barriers or caution tape around open deck penetrations.\n  Direct unauthorized workers away from hazardous zones.\n \nStage 3: Digital Field Logging\nWithin the work shift, the observer submits a field note to the safety system containing:\n  Precise location: Deck number (Decks 7-11), Fire Zone (1-5), Frame numbers, compartment type.\n  Responsible trade subcontractor ID (SUB-01 to SUB-08).\n  Objective factual description without speculation.\n  Initial corrective action taken on the spot.\n \nStage 4: Risk Matrix Prioritization (5x5 Matrix)\nThe Safety Officer scores the potential severity and likelihood using the 5x5 Matrix:\nConsequence /\nSeverity\nRare (1)\nUnlikely (2)\nPossible (3)\nLikely (4)\nAlmost Certain (5)"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_5",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 5",
+      "section_title": "- Catastrophic",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "5 - Catastrophic\n\n(Fatality / Permanent\nLoss)\nMedium (5)\nHigh (10)\nHigh (15)\nCritical (20)\nCritical (25)"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_4",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 4",
+      "section_title": "- Major (LTI /",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "4 - Major (LTI /\n\nExtensive\nHospitalization)\nLow (4)\nMedium (8)\nHigh (12)\nHigh (16)\nCritical (20)"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_3",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 3",
+      "section_title": "- Moderate",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "3 - Moderate\n\n(Medical Treatment /\nRWC)\nLow (3)\nMedium (6)\nMedium (9)\nHigh (12)\nHigh (15)"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_2",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 2",
+      "section_title": "- Minor (First Aid /",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "2 - Minor (First Aid /\n\nMinor Property Loss)\nLow (2)\nLow (4)\nMedium (6)\nMedium (8)\nHigh (10)"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_1",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 1",
+      "section_title": "- Insignificant",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "EngineeringControls",
+      "content": "1 - Insignificant\n\n(Superficial Scratch)\nLow (1)\nLow (2)\nLow (3)\nLow (4)\nMedium (5)\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 2 of 4\n\n\n Critical (Score 20-25): Immediate work stoppage. Requires full Root Cause Analysis and Managing Director review before\n resumption.\n High (Score 10-16): Corrective action plan required within 24 hours. Daily audit until closed.\n  Medium (Score 5-9): Corrective action required within 72 hours.\n  Low (Score 1-4): Close on site or within 5 business days.\n \nStage 5: 5-Why Root Cause Analysis & Control Selection\nFor all High and Critical events, the investigation team conducts a formal 5-Why analysis to identify underlying procedural or\norganizational failures. The team selects corrective actions adhering to Level 1, 2, or 3 of the Hierarchy of Controls before\naccepting administrative measures or PPE.\nStage 6: Toolbox Talk Dissemination\nThe findings, root causes, and corrective actions are anonymized and summarized into a 1-page Safety Flash shared during\nnext morning's 10-minute Toolbox Talk across all trade crews.\nStage 7: Physical Closeout Verification\nThe Area Safety Officer conducts a physical inspection on site to verify that corrective actions are implemented and effective\nbefore changing the event status to Closed in FIELD_EVENT_REGISTER.\n4. Mandatory Stop-Work Authority (Työn keskeytysoikeus)\nUnder Section 23 of the Finnish Occupational Safety and Health Act (Työturvallisuuslaki 738/2002), every employee and\ncontractor holds the statutory right and obligation to interrupt work if it entails immediate and serious danger to life or health.\n 1. Invocation: The worker announces \"STOP WORK\" verbally to crew members and the subcontractor foreman.\n 2. Protection against Retaliation: No worker or subcontractor may suffer disciplinary action or financial penalty for\n exercising Stop-Work authority in good faith.\n3. Resumption: Work may only resume once the Area Safety Officer has inspected the scene, verified corrective engineering\n controls, and issued written clearance."
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_5",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 5",
+      "section_title": "Statutory Incident Notification Thresholds",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "5 Statutory Incident Notification Thresholds\n\nIn the event of a severe incident, the following statutory escalation sequence is mandatory:\nEvent Classification\nStatutory Agency to Notify\nMaximum Notification Window\nFatality or Severe Injury\nFinnish Police (112) & Regional State\nAdministrative Agency (AVI)\nImmediate (Within 2 hours)\nEnvironmental Spill > 50L\nYard Fire Department & Port Authority\nImmediate (Within 1 hour)\nLost Time Incident (LTI)\nTapaturmavakuutuskeskus (TVK) &\nInsurance Provider\nWithin 10 business days\nFirst Aid / Medical Treatment\nInternal Apex Marine Safety Register\nLogged within current shift"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_6",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 6",
+      "section_title": "Document History & Revision Record",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "6 Document History & Revision Record\n\nRevision\nEffective Date\nAuthor / Title\nDescription of Change\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 3 of 4"
+    },
+    {
+      "chunk_id": "APEX-SOP-002_SEC_01_00",
+      "document_title": "APEX-SOP-002_Observation_Investigation_Procedure.pdf",
+      "document_id": "APEX-SOP-002",
+      "clause_citation": "APEX-SOP-002 Section 01.00",
+      "section_title": "2026-09-01",
+      "standard_reference": "ISO 45001:2018 (Clause 10.2), Finnish Työturvallisuuslaki 738/2002, SPEK Guidelines",
+      "hierarchy_level": "AdministrativeControls",
+      "content": "01.00 2026-09-01\n\nA. Farhadi / Lead Systems\nArchitect\nInitial baseline release for Apex\nMarine EPC turnkey operations.\nAPEX MARINE EPC LTD. | OPERATIONAL HSE GOVERNANCE SPECIFICATION\nISO 45001 & TYÖTURVALLISUUSLAKI COMPLIANT\nSPDX-License-Identifier: Apache-2.0 | Copyright (c) 2026 Amir Farhadi\nPage 4 of 4"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="EnterpriseHse.Core/EnterpriseHse.Core.csproj" />
+  <Project Path="EnterpriseHse.Spreadsheet/EnterpriseHse.Spreadsheet.csproj" />
+  <Project Path="EnterpriseHse.SemanticKernel/EnterpriseHse.SemanticKernel.csproj" />
+  <Project Path="EnterpriseHse.Cloud/EnterpriseHse.Cloud.csproj" />
+  <Project Path="EnterpriseHse.Functions/EnterpriseHse.Functions.csproj" />
+  <Project Path="EnterpriseHse.Cli/EnterpriseHse.Cli.csproj" />
+  <Project Path="../../tests/dotnet/EnterpriseHse.Tests/EnterpriseHse.Tests.csproj" />
+</Solution>

@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Amir Farhadi
+
+echo "[PRE-COMMIT] Executing automated repository safety and path hygiene audit..."
+python scripts/check_repo_safety.py
+if [ $? -ne 0 ]; then
+    echo "[PRE-COMMIT ERROR] Safety check failed. Commit aborted."
+    exit 1
+fi
+echo "[PRE-COMMIT] Safety audit passed."
+exit 0

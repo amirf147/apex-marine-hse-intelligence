@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Amir Farhadi -->
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>EnterpriseHse.Cli</RootNamespace>
+    <AssemblyName>EnterpriseHse.Cli</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnterpriseHse.Core\EnterpriseHse.Core.csproj" />
+    <ProjectReference Include="..\EnterpriseHse.Spreadsheet\EnterpriseHse.Spreadsheet.csproj" />
+    <ProjectReference Include="..\EnterpriseHse.SemanticKernel\EnterpriseHse.SemanticKernel.csproj" />
+    <ProjectReference Include="..\EnterpriseHse.Cloud\EnterpriseHse.Cloud.csproj" />
+  </ItemGroup>
+
+</Project>

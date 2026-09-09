@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "template_name": "Maritime EPC Subcontractor Monthly KPI Report",
+  "template_path": "data/synthetic_raw/templates/Maritime_HSE_Subcontractor_Monthly_Template.xlsx",
+  "month_row_offset": 6,
+  "sheet_routing_mode": "subcontractor_tabs",
+  "sheet_names": [
+    "Sub 1", "Sub 2", "Sub 3", "Sub 4", "Sub 5", "Sub 6",
+    "Sub 7", "Sub 8", "Sub 9", "Sub 10", "Sub 11",
+    "Sub12", "Sub13", "Sub14", "Sub15", "Sub16", "Sub17",
+    "Sub18", "Sub19", "Sub20", "Sub21", "Sub22", "Sub23",
+    "Sub24", "Sub25"
+  ],
+  "column_mapping": {
+    "audits": "E",
+    "training_hours": "F",
+    "jsa_count": "G",
+    "safety_info_participants": "H",
+    "hazard_observations": "I",
+    "near_misses": "J",
+    "safety_walks": "K",
+    "working_hours": "M",
+    "first_aid": "O",
+    "medical_treatment": "P",
+    "restricted_work": "Q",
+    "lost_workday_cases": "S",
+    "lost_time_incidents": "S",
+    "permanent_total_disability": "T",
+    "permanent_partial_disability": "U",
+    "fatalities": "V",
+    "commuting_accidents": "W",
+    "environmental_accidents": "X",
+    "sick_leave_days": "Y"
+  },
+  "protected_formula_columns": [
+    "N", "R", "Z", "AA", "AB", "AC", "AD"
+  ],
+  "summary_bindings": {
+    "Sub 1": 140, "Sub 2": 141, "Sub 3": 144, "Sub 4": 148, "Sub 5": 146,
+    "Sub 6": 147, "Sub 7": 149, "Sub 8": 150, "Sub 9": 142, "Sub 10": 143,
+    "Sub 11": 145, "Sub12": 151, "Sub13": 152, "Sub14": 153, "Sub15": 154,
+    "Sub16": 155, "Sub17": 156, "Sub18": 157, "Sub19": 158, "Sub20": 159,
+    "Sub21": 160, "Sub22": 161, "Sub23": 162, "Sub24": 163, "Sub25": 164
+  }
+}

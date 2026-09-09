@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "template_name": "OSHA 300A Annual Summary of Work-Related Injuries and Illnesses",
+  "template_path": "data/raw/osha_300a_template.xlsx",
+  "month_row_offset": 10,
+  "sheet_routing_mode": "single_sheet",
+  "sheet_names": [
+    "OSHA_300A_Summary"
+  ],
+  "column_mapping": {
+    "fatalities": "G",
+    "lost_time_incidents": "H",
+    "restricted_work": "I",
+    "medical_treatment": "J",
+    "sick_leave_days": "K",
+    "working_hours": "M"
+  },
+  "protected_formula_columns": [
+    "L", "N", "O"
+  ],
+  "summary_bindings": {}
+}

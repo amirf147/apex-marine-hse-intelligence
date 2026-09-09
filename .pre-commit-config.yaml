@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Amir Farhadi
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=2500']
+
+  - repo: local
+    hooks:
+      - id: repo-safety-audit
+        name: Repository Path, Secret & Header Hygiene Audit
+        entry: python scripts/check_repo_safety.py
+        language: system
+        pass_filenames: false
