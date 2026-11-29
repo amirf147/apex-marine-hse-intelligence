@@ -10,6 +10,24 @@
 
 ---
 
+## Interface Preview
+
+### Full Pipeline Execution, Formula-Protected Excel Mirror, & SHA-256 Audit Receipt
+![Apex Maritime HSE Intelligence Full Dashboard](docs/images/portal-dashboard-full.png)
+
+<details>
+<summary><strong>Additional Views: Conversational Chat Interviewer &amp; Shift Context Sign-In</strong></summary>
+
+#### Conversational HSE Intake Interviewer
+![Conversational Chat Interviewer](docs/images/portal-chat-interviewer.png)
+
+#### Shipyard Supervisor Shift Context &amp; Trade Binding
+![Shipyard Supervisor Shift Context Modal](docs/images/portal-shift-modal.png)
+
+</details>
+
+---
+
 ## 🎯 Executive Overview & Operational Context
 
 In modern shipyard engineering, procurement, and construction (EPC) environments, outfitting contractors operate across multi-tiered subcontractor teams in high-risk, tight-quarter compartments.
